@@ -7,7 +7,7 @@ The examples use made-up people and companies.
 ## The basics
 
 - **Where:** everything comes in your private chat with your agent: Slack, WhatsApp, Telegram or Discord.
-- **The service's own messages** (briefs, the evening digest, questions after meetings, reminders) reach you through your agent word for word. Your agent doesn't rewrite them.
+- **The service's own messages** (briefs, the evening digest, questions after meetings, reminders) reach you through your agent word for word. Your agent doesn't rewrite them, unless you've turned on briefs your agent writes (see "Briefs your agent writes").
 - **Refs:** most messages end with a short ref, like `ref d4m1`, or `(undo c7k2)` after a change you can undo. It's how your agent knows which item you mean.
 - **Replying:** reply to the message itself. WhatsApp, Telegram and Discord show it quoted; on Slack, reply in its thread. Then your agent knows what you're answering, even days later. If you don't reply to the message, your agent guesses from your words and recent messages, and asks you when two could fit.
 - **Times:** the service checks every 15 minutes, so "9:00 am" means the first check after 9:00 am. Times follow your current time zone (see "Travelling").
@@ -210,6 +210,16 @@ Your agent asks whether to share the raise's list with AVV and when the raise sh
 Once quicker.chat is connected and the AVV admin has turned this on for you, a brief an hour before a meeting and the evening digest can be followed by one short message: what you and the people you're meeting have said to each other recently, with the brief's ref. If there's nothing recent, nothing comes. On WhatsApp, if a follow-up didn't come (for example, your Mac was asleep), your agent tries once more at 8:15 am, for meetings still ahead.
 
 Each follow-up opens with the meeting and the people's names, since your agent doesn't keep it in your everyday chat: if you reply to it, say which meeting you mean.
+
+## Briefs your agent writes
+
+Optional, and quicker.chat must be connected to your agent first. Add the settings in `brief-route-snippet.yaml` (the notes at its top say how; skip the parts you already have from the message context settings), then ask the AVV admin to turn on the brief route for you.
+
+With it on, the brief an hour before a meeting and the evening digest come from your agent itself. The service still writes the brief from AVV's sources (Attio and your work email and calendar) and hands it to your agent. Your agent adds what you and the people you're meeting have said recently in your chats, and what's in your personal email if it can read it, then rewrites it all into one message that's easy to read. Sources and the Useful and Wrong links are at the bottom when they fit. The separate "recent messages" message then no longer comes for those briefs.
+
+- Your agent names who said something only when its source does. A line from Dex reads "last message in a chat with Linh Vo (Dex; sender not known, may be a group chat)", since Dex doesn't say who sent it.
+- If your agent doesn't send the brief within 5 minutes (for example, its turn failed), the service sends its own version. Rarely you may get both.
+- Briefs you ask for ("brief me on my 3pm") still come word for word from the service.
 
 ## Travelling
 
