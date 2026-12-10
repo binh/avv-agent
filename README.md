@@ -15,8 +15,9 @@ Nothing here is secret: your keys live only on your agent's Keys page (or your a
 | Path | What it is |
 |---|---|
 | `GUIDE.md` | How to use your agent: what the service sends you, when, and what to say back. |
-| `skills/` | The AVV skills: `commitments`, `contact-capture`, `investor-introductions`, `meeting-brief`, `meeting-debrief`, `message-context`, `person-context`. They tell your agent how to use the AVV tools. |
+| `skills/` | The AVV skills: `brief-delivery`, `commitments`, `contact-capture`, `investor-introductions`, `meeting-brief`, `meeting-debrief`, `message-context`, `person-context`. They tell your agent how to use the AVV tools. |
 | `context-route-snippet.yaml` | Optional settings for message context after briefs, added only once quicker.chat is connected. |
+| `brief-route-snippet.yaml` | Optional settings for briefs your agent writes and sends itself, added only once quicker.chat is connected (see "Briefs your agent writes"). |
 | `settings-snippet.yaml` | The template of the settings you add to your agent once. Your setup link shows it filled in for you: use that one. |
 | `standing-rules.md` | Rules for your agent's persona file. Your setup link shows them too. |
 | `jobs.md` | How to add the weekly skills update, and the fallback job (only if you're asked). |
@@ -32,7 +33,7 @@ The AVV admin sends you the setup guide and your setup link. In short:
 1. Add the AVV skills, once. Ask your agent to run this in its terminal, or run it there yourself:
 
    ```bash
-   for s in commitments contact-capture investor-introductions meeting-brief meeting-debrief message-context person-context; do hermes skills install "binh/avv-agent/skills/$s" --yes; done
+   for s in commitments contact-capture investor-introductions meeting-brief meeting-debrief message-context person-context brief-delivery; do hermes skills install "binh/avv-agent/skills/$s" --yes; done
    ```
 
 2. Add the weekly job that keeps them up to date: `jobs.md`, "The weekly skills update".
@@ -56,6 +57,15 @@ Your setup link shows the settings filled in for you. Add them to your agent's s
 The rules (`standing-rules.md`) go below what's already in your agent's persona file (SOUL.md).
 
 Nov 10 2026: if the bullet that starts "Messages from the AVV network service" in your agent's SOUL.md still says "They're the service's words", replace that bullet with the current one from `standing-rules.md` in the `binh/avv-agent` repo on GitHub. The weekly update changes your agent's skills only, never its rules.
+
+## Briefs your agent writes
+
+Optional, once quicker.chat is connected. Normally the AVV service sends your briefs and evening digest itself. With the brief route on, it hands each one to your agent instead: your agent reads your recent chats with the people you're meeting (quicker.chat first, Dex only when quicker.chat has nothing), rewrites the brief into one readable message, and sends it to you, only to you. If your agent doesn't send it within 5 minutes, the service sends its own version, so you never miss a brief. Briefs you ask for and Slack are unchanged.
+
+Before you start: quicker.chat must be connected to your agent. The snippet holds everything the route needs, including the quicker-chat-read entry and the x_search line from `context-route-snippet.yaml`: skip those two if you already added them from there.
+
+1. Add `brief-route-snippet.yaml` to your settings file, following the notes at its top, and restart your agent.
+2. Ask the AVV admin to turn on the brief route for you.
 
 ## Plugins
 

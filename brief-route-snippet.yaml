@@ -1,0 +1,84 @@
+# Briefs your agent writes and sends (optional). Add this only once quicker.chat is connected
+# to your agent. With it in, and once the AVV admin has turned on "brief route" for you, the
+# AVV service hands each brief an hour before a meeting and each evening digest to your
+# agent instead of sending them itself. Your agent reads your recent chats with the people
+# you're meeting, writes one readable message and sends it to your home chat (the one you set
+# with /sethome). If it doesn't within 5 minutes, the service sends its own version.
+# How to add it safely to your settings file (config.yaml):
+# - After "deliver:" below, replace the word in curly brackets (with the brackets) by
+#   whatsapp, telegram or discord: the platform you chat with your agent on. Left as it is,
+#   the route doesn't work.
+# - Your file already has "mcp_servers:", "network:", "platforms:", "webhook:", "extra:" and
+#   "routes:" lines, and maybe an "agent:" line. Never add a second one of any of them: a
+#   second "webhook:" quietly drops "enabled: true" and your "network" route. Add only the
+#   new lines under the ones already there, at the same indent.
+# - The quicker-chat-read entry and the x_search line are the same as in
+#   context-route-snippet.yaml: skip each one if you already have it from there. If your file
+#   already has a "disabled_toolsets:" list, add x_search to that list rather than replacing
+#   it.
+# - The "exclude" line stops a second copy of brief_sent on your main network entry. Your
+#   everyday chats may still list brief_sent through the network-brief entry; that's
+#   harmless, because it only works with a ref from a brief handed to this route.
+# - Dex is optional. If your agent has Dex's own tool server connected, add a dex-read entry
+#   as the lines at the bottom show. If it doesn't, take dex-read out of the route's
+#   toolsets list.
+# - Never switch network-brief, quicker-chat-read or dex-read off, or remove them, while the
+#   network-brief route is there: the route would then get every tool server your agent has.
+#   Remove them together. If you remove the message context settings, keep the
+#   quicker-chat-read entry and the x_search line for this route.
+# - Plugins are your choice. Hermes gives this route's turn, besides the tools listed here,
+#   the tools of every plugin you switch on and of a context engine other than the default.
+# - Restart your agent afterwards.
+mcp_servers:
+  network:
+    # Keep your network entry's url and headers as they are. Add only these lines.
+    tools:
+      exclude: [brief_sent]
+  network-brief:
+    # Copy the url and headers from your own network entry here, unchanged (the same address
+    # and the same key name). Only the tools below differ.
+    tools:
+      include: [brief_sent]
+      resources: false
+      prompts: false
+  # Skip if you already have it from the context snippet.
+  quicker-chat-read:
+    # Copy the connection settings (command, args and env, or url and headers) from your own
+    # quicker-chat entry here, unchanged. Only the tools below differ.
+    tools:
+      include:
+        - app.ping
+        - accounts.list
+        - conversations.list
+        - conversations.get
+        - messages.list
+        - messages.recent
+        - messages.search
+        - contacts.search
+        - contacts.list
+        - tags.list
+        - reminders.list
+      resources: false
+      prompts: false
+# Skip if you already have it from the context snippet.
+agent:
+  disabled_toolsets: [x_search]
+platforms:
+  webhook:
+    extra:
+      routes:
+        network-brief:
+          secret: "${NETWORK_ROUTE_SECRET}"
+          deliver: {deliver}
+          prompt: "{text}"
+          skills: [brief-delivery]
+          toolsets: [quicker-chat-read, dex-read, network-brief]
+# Optional, only with Dex connected: add this under mcp_servers, at the same indent as
+# network-brief, with the connection settings copied from your own Dex entry, unchanged.
+# List Dex's read tools only (contacts, notes, last messages), never one that writes:
+#
+#   dex-read:
+#     tools:
+#       include: [the names of Dex's read tools]
+#       resources: false
+#       prompts: false
